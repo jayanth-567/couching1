@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Online Tuition</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #b388ff, #4a148c, #12002f);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Moon */
+.moon {
+  position: fixed;
+  top: 40px;
+  right: 60px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #fff, #ddd);
+  border-radius: 50%;
+  box-shadow: 0 0 40px 15px rgba(255,255,255,0.6);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 40px 15px rgba(255,255,255,0.6); }
+  50% { box-shadow: 0 0 60px 25px rgba(255,255,255,0.9); }
+}
+
+/* Lightning */
+.lightning {
+  position: fixed;
+  inset: 0;
+  background: rgba(180,130,255,0.15);
+  animation: lightning 6s infinite;
+  pointer-events: none;
+}
+
+@keyframes lightning {
+  0%,92%,100% { opacity: 0; }
+  93%,95% { opacity: 1; }
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+header h1 {
+  font-size: 44px;
+  animation: drop 1s ease;
+}
+
+@keyframes drop {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.images img {
+  position: absolute;
+  width: 90px;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+
+.container {
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  max-width: 420px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  animation: zoom 0.8s ease;
+}
+
+@keyframes zoom {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  background: linear-gradient(45deg, #7b1fa2, #ab47bc);
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(171,71,188,0.6); }
+  70% { box-shadow: 0 0 0 20px rgba(171,71,188,0); }
+  100% { box-shadow: 0 0 0 0 rgba(171,71,188,0); }
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-box {
+  background: white;
+  color: #4a148c;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+<div class="lightning"></div>
+
+<header>
+  <h1>Good Online Tuition</h1>
+  <p>Intermediate • Diploma • Mechanical • Electrical</p>
+</header>
+
+<div class="images">
+  <img src="f70d3da3-26b8-4489-b24e-3f1503aec624.png" style="top:25%; left:5%;">
+  <img src="f70d3da3-26b8-4489-b24e-3f1503aec624.png" style="top:65%; right:6%; animation-delay:1s;">
+</div>
+
+<div class="container">
+  <h2 style="text-align:center">Student Registration</h2>
+
+  <input id="name" placeholder="Student Name">
+  <input id="mobile" placeholder="Mobile Number">
+
+  <select id="course" onchange="congrats()">
+    <option value="">Select Course</option>
+    <option>Intermediate</option>
+    <option>Diploma</option>
+    <option>Mechanical Engineering</option>
+    <option>Electrical Engineering</option>
+  </select>
+
+  <button onclick="register()">Register & Continue</button>
+</div>
+
+<div class="popup" id="alert">
+  <div class="popup-box">
+    <h3>⚠️ Fill All Details</h3>
+    <p>Please complete the form before registering.</p>
+    <button onclick="closeAlert()">OK</button>
+  </div>
+</div>
+
+<div class="popup" id="congrats">
+  <div class="popup-box">
+    <h2>🎉 Congratulations!</h2>
+    <p>You selected a great course.</p>
+    <button onclick="closeCongrats()">Continue</button>
+  </div>
+</div>
+
+<script>
+function register() {
+  const name = document.getElementById('name').value;
+  const mobile = document.getElementById('mobile').value;
+  const course = document.getElementById('course').value;
+
+  if (!name || !mobile || !course) {
+    document.getElementById('alert').style.display = 'flex';
+    return;
+  }
+
+  const msg = `Hello ${name},%0AThank you for registering for ${course} at Good Online Tuition.%0AProceed with payment via UPI: 7036450816@ybl`;
+  window.open(`https://wa.me/91${mobile}?text=${msg}`, '_blank');
+}
+
+function closeAlert() {
+  document.getElementById('alert').style.display = 'none';
+}
+
+function congrats() {
+  const c = document.getElementById('course').value;
+  if (c) document.getElementById('congrats').style.display = 'flex';
+}
+
+function closeCongrats() {
+  document.getElementById('congrats').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
